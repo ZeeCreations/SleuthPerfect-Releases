@@ -1,0 +1,14 @@
+# Tells the central registrar that a release became public, so that the version is registered at once.
+name: Notify the Registrar
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  notify:
+    uses: ZeeCreations/shared-workflows/.github/workflows/notify-registrar.yml@main
+    with:
+      app: sleuthperfect
+      tag: ${{ github.event.release.tag_name }}
+    secrets: inherit
